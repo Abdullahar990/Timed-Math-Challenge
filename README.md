@@ -10,6 +10,15 @@ Asks 10 random arithmetic questions in the terminal, then prints your time and t
 python main.py
 ```
 
+## Tests
+
+```sh
+pip install pytest
+pytest
+```
+
+Tested: question generation and the count of wrong attempts. Not tested: the timing.
+
 ## Limits
 
 - Results are not saved.

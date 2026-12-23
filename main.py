@@ -24,27 +24,32 @@ def generate_problems():
 
     return expr, answer
 
-wrong = 0
-input("Press Enter to continue...")
-print("____________________________")
+def main():
+    wrong = 0
+    input("Press Enter to continue...")
+    print("____________________________")
 
-start_time = time.time()
+    start_time = time.time()
 
-for i in range(TOTAL_PROBLEMS):
-    expr, answer = generate_problems()
-    while True:
-        try:
-            guess = int(input(f"Problem #{i+1}: {expr} = "))
-            if guess == answer:
-                break
-            wrong += 1
-            print("Incorrect, try again.")
-        except ValueError:
-            print("Please enter a valid integer.")
+    for i in range(TOTAL_PROBLEMS):
+        expr, answer = generate_problems()
+        while True:
+            try:
+                guess = int(input(f"Problem #{i+1}: {expr} = "))
+                if guess == answer:
+                    break
+                wrong += 1
+                print("Incorrect, try again.")
+            except ValueError:
+                print("Please enter a valid integer.")
 
-end_time = time.time()
-total_time = end_time - start_time
+    end_time = time.time()
+    total_time = end_time - start_time
 
-print("____________________________")
-print(f"Total Time: {total_time:.2f} seconds")
-print(f"Number of incorrect attempts: {wrong}")
+    print("____________________________")
+    print(f"Total Time: {total_time:.2f} seconds")
+    print(f"Number of incorrect attempts: {wrong}")
+
+
+if __name__ == "__main__":
+    main()
